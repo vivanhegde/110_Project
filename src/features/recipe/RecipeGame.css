@@ -1,40 +1,230 @@
+/* Recipe scaling. Colors, font, and card match Menu.css and Map.css. */
+
+.recipe-page {
+  min-height: 100vh;
+  padding: 48px 16px;
+  background: #fff7e9;
+  color: #403026;
+  font-family: Arial, sans-serif;
+}
+
+.recipe-page * {
+  box-sizing: border-box;
+}
+
+/* The light card everything sits on, same as the menu card */
+.recipe-card {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px;
+  background: #fffdf8;
+  border: 2px solid #edddc8;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(64, 48, 38, 0.08);
+}
+
+.recipe-card h1 {
+  margin: 0 0 10px;
+  color: #d84b32;
+  font-size: 34px;
+}
+
+/* "Recipe 1 of 5" as a small yellow badge, like the menu's star counter */
+.recipe-progress {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #ffe6a0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* The recipe card the student reads */
+.recipe-prompt {
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  border-left: 6px solid #dc5136;
+  border-radius: 10px;
+  background: #fff4ee;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+/* The counter where the measuring cups line up */
 .recipe-cups {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  min-height: 48px;
-  margin: 12px 0;
+  align-items: flex-end;
+  gap: 14px 28px;
+  min-height: 112px;
+  padding: 16px;
+  border: 2px dashed #eadcc9;
+  border-radius: 14px;
+  background: #fffaf2;
 }
 
+.recipe-cups:empty::before {
+  content: "Your measuring cups will show up here.";
+  align-self: center;
+  margin: 0 auto;
+  color: #a08f80;
+  font-style: italic;
+}
+
+/* One measuring cup: a filled cup shape with a handle on the side */
 .recipe-cup {
-  padding: 10px 12px;
-  border: 2px solid #c0392b;
-  border-radius: 0 0 12px 12px;
-  background: #fff7e8;
-  font-weight: bold;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 68px;
+  height: 74px;
+  padding-bottom: 8px;
+  border: 3px solid #dc5136;
+  border-top: 0;
+  border-radius: 4px 4px 18px 18px;
+  background: linear-gradient(to top, #ffd08a 0%, #ffd08a 72%, #fffdf8 72%);
+  color: #403026;
+  font-size: 13px;
+  font-weight: 700;
 }
 
+.recipe-cup::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: -16px;
+  width: 13px;
+  height: 26px;
+  border: 3px solid #dc5136;
+  border-left: 0;
+  border-radius: 0 10px 10px 0;
+}
+
+.recipe-total {
+  margin: 16px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.recipe-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* All buttons share the game's rounded red style */
+.recipe-card button {
+  padding: 12px 20px;
+  border: 2px solid #dc5136;
+  border-radius: 12px;
+  background: #fff4ee;
+  color: #dc5136;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.recipe-card button:hover {
+  background: #ffe1d1;
+}
+
+/* Main actions are solid red so they stand out */
+.recipe-card .recipe-check,
+.recipe-card .recipe-next,
+.recipe-card .recipe-play-again {
+  background: #dc5136;
+  color: white;
+}
+
+.recipe-card .recipe-check:hover,
+.recipe-card .recipe-next:hover,
+.recipe-card .recipe-play-again:hover {
+  background: #c4432b;
+}
+
+.recipe-card button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.recipe-card button:disabled:hover {
+  background: #fff4ee;
+}
+
+.recipe-card button:focus-visible {
+  outline: 3px solid #ffb648;
+  outline-offset: 2px;
+}
+
+/* Back to Menu is quieter and sits on its own line at the bottom */
+.recipe-card .recipe-menu {
+  display: block;
+  margin-top: 24px;
+  border-color: #c9b8a6;
+  background: transparent;
+  color: #6b5a4c;
+  font-size: 14px;
+}
+
+.recipe-card .recipe-menu:hover {
+  background: #f6ecdf;
+}
+
+/* Feedback after Check: red-ish when wrong, green when right */
 .recipe-feedback {
-  margin-top: 16px;
-  padding: 12px;
-  border-radius: 8px;
+  margin-top: 20px;
+  padding: 18px 20px;
+  border: 2px solid #f3b8a8;
+  border-radius: 14px;
   background: #fdecea;
 }
 
-.recipe-feedback[data-result="correct"] {
-  background: #e8f6ec;
-}
-.recipe-add,
-.recipe-remove,
-.recipe-check,
-.recipe-next,
-.recipe-play-again,
-.recipe-menu {
-  margin-right: 8px;
-  padding: 6px 14px;
+.recipe-feedback h2 {
+  margin: 0 0 6px;
+  color: #b8392a;
+  font-size: 22px;
 }
 
-.recipe-add:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.recipe-feedback p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.recipe-feedback[data-result="correct"] {
+  border-color: #9fd3b0;
+  background: #e8f6ec;
+}
+
+.recipe-feedback[data-result="correct"] h2 {
+  color: #2e7d4f;
+}
+
+.recipe-hint {
+  margin-top: 12px !important;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fffdf8;
+  color: #6b5a4c;
+}
+
+@media (max-width: 520px) {
+  .recipe-page {
+    padding: 20px 12px;
+  }
+
+  .recipe-card {
+    padding: 20px;
+  }
+
+  .recipe-card h1 {
+    font-size: 28px;
+  }
+
+  .recipe-prompt {
+    font-size: 17px;
+  }
 }
