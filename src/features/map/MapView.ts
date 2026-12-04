@@ -84,14 +84,7 @@ export class MapView
     message.className = "map-message";
     this.message = message;
 
-    // A link to the division practice mode (US-14). It doesn't change map progress.
-    const divisionLink = document.createElement("a");
-    divisionLink.className = "map-division-link";
-    divisionLink.href = "?mode=division";
-    divisionLink.textContent = "Practice dividing food into equal portions";
-
-    const practice = document.createElement("p");
-    practice.appendChild(divisionLink);
+    const practice = this.createPracticeSection();
 
     main.appendChild(title);
     main.appendChild(subtitle);
@@ -187,6 +180,16 @@ export class MapView
     name.className = "map-name";
     name.textContent = status.name;
 
+    const topics: Record<number, string> = {
+      1: "Addition and subtraction",
+      2: "Unlike denominators",
+      3: "Fraction word problems"
+    };
+
+    const topic = document.createElement("span");
+    topic.className = "map-location-topic";
+    topic.textContent = topics[status.levelNumber] ?? "";
+
     const state = document.createElement("span");
     state.className = "map-status";
     state.textContent = label;
@@ -194,6 +197,7 @@ export class MapView
     button.appendChild(iconCircle);
     button.appendChild(level);
     button.appendChild(name);
+    button.appendChild(topic);
     button.appendChild(state);
 
     // Screen readers read the attributes instead of the emoji, for example "Level 2: Seaside Pier (Open)".
@@ -224,4 +228,82 @@ export class MapView
 
     return button;
   }
+
+  private createPracticeSection(): HTMLElement
+  {
+    const section = document.createElement("section");
+    section.className = "map-practice-section";
+
+    const title = document.createElement("h2");
+    title.className = "map-practice-title";
+    title.textContent = "Practice Activities";
+
+    const description = document.createElement("p");
+    description.className = "map-practice-description";
+    description.textContent =
+      "Explore more fraction skills at your own pace. " +
+      "These activities do not affect your level progress or stars.";
+
+    const grid = document.createElement("div");
+    grid.className = "map-practice-grid";
+
+    const activities = [
+      {
+        icon: "🍕",
+        title: "Pizza Cutting",
+        description: "Explore equivalent fractions",
+        route: "?mode=cutting"
+      },
+      {
+        icon: "🥣",
+        title: "Recipe Scaling",
+        description: "Multiply fractions using measuring cups",
+        route: "?mode=recipe"
+      },
+      {
+        icon: "🍰",
+        title: "Food Division",
+        description: "Divide food into equal portions",
+        route: "?mode=division"
+      }
+    ];
+
+    for (const activity of activities)
+    {
+      const card = document.createElement("a");
+      card.className = "map-practice-card";
+      card.href = activity.route;
+
+      const icon = document.createElement("span");
+      icon.className = "map-practice-icon";
+      icon.textContent = activity.icon;
+      icon.setAttribute("aria-hidden", "true");
+
+      const name = document.createElement("span");
+      name.className = "map-practice-name";
+      name.textContent = activity.title;
+
+      const details = document.createElement("span");
+      details.className = "map-practice-details";
+      details.textContent = activity.description;
+
+      const action = document.createElement("span");
+      action.className = "map-practice-action";
+      action.textContent = "Start Practice";
+
+      card.appendChild(icon);
+      card.appendChild(name);
+      card.appendChild(details);
+      card.appendChild(action);
+
+      grid.appendChild(card);
+    }
+
+    section.appendChild(title);
+    section.appendChild(description);
+    section.appendChild(grid);
+
+    return section;
+  }
+
 }

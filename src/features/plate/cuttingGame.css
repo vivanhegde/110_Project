@@ -1,114 +1,149 @@
-/* Test page for cutting orders. */
-.cutting-card {
-  max-width: 920px;
-  margin: 0 auto;
-  border: 2px solid #eadbc8;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #fffdf8;
+.cutting-page {
+  min-height: 100vh;
+  background: #fff7e9;
+  color: #403026;
   font-family: Arial, sans-serif;
 }
 
-.cutting-prompt {
-  background: white;
-  margin: 0;
-  padding: 20px;
-  font-weight: bold;
-  font-size: 16px;
-  color: #4a2e1f;
+.cutting-page * {
+  box-sizing: border-box;
 }
 
-.cutting-plate {
-  background: #f6e6d1;
-  display: flex;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.cutting-controls {
+.cutting-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 16px;
-  padding: 20px;
+  padding: 18px 40px;
+  background: #fffdf8;
+  border-bottom: 2px solid #eadcc9;
 }
 
-.cutting-selected {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 20px;
-  color: #8a6d5a;
-}
-
-.cutting-fraction {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
+.cutting-logo {
+  color: #d84b32;
   font-size: 24px;
-  font-weight: bold;
-  color: #4a2e1f;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-.cutting-fraction-numerator {
-  border-bottom: 2px solid currentColor;
-  padding: 0 6px 2px;
+.cutting-topic {
+  padding: 10px 16px;
+  background: #ffe6a0;
+  border-radius: 14px;
+  font-weight: 700;
 }
 
-/* Denominator with a cut button on each side. */
-.cutting-denominator-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-top: 2px;
+.cutting-back {
+  color: #d84b32;
+  text-decoration: none;
+  font-weight: 700;
 }
 
-.cutting-cut {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 2px solid #c8803f;
-  background: white;
-  color: #c8803f;
-  font-size: 12px;
-  line-height: 1;
-  cursor: pointer;
+.cutting-back:hover {
+  text-decoration: underline;
 }
 
-.cutting-cut:disabled {
-  opacity: 0.35;
-  cursor: default;
+.cutting-main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 16px;
 }
 
-.cutting-buttons {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.cutting-heading {
+  margin-bottom: 24px;
+  text-align: center;
 }
 
-.cutting-primary {
-  padding: 13px 22px;
-  border-radius: 10px;
-  font-weight: bold;
-  cursor: pointer;
+.cutting-heading h1 {
+  margin: 0 0 12px;
+  font-size: 34px;
+}
+
+.cutting-heading p,
+.cutting-instructions {
+  color: #6b5a4c;
+  line-height: 1.5;
+}
+
+.cutting-instructions {
   font-size: 15px;
-  background: #dc5136;
-  color: white;
-  border: none;
-}
-
-.cutting-secondary {
-  padding: 13px 22px;
-  border-radius: 10px;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 15px;
-  background: #fff4e8;
-  color: #4a2e1f;
-  border: 2px solid #eadbc8;
 }
 
 .cutting-result {
-  font-weight: bold;
-  color: #4a2e1f;
+  min-height: 24px;
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cutting-result:empty {
+  display: none;
+}
+
+.cutting-result[data-result="correct"] {
+  background: #e6f4ea;
+  color: #276749;
+}
+
+.cutting-result[data-result="incorrect"] {
+  background: #fbe3dd;
+  color: #c0392b;
+}
+
+.cutting-result[data-result="hint"] {
+  background: #fff0c4;
+  color: #785b14;
+}
+
+.cutting-buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cutting-finished {
+  max-width: 650px;
+  margin: 50px auto;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.cutting-celebration {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+.cutting-finished-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.cutting-map-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .cutting-header {
+    padding: 16px;
+  }
+
+  .cutting-heading h1 {
+    font-size: 26px;
+  }
+
+  .cutting-controls {
+    flex-wrap: wrap;
+  }
+
+  .cutting-buttons {
+    flex-wrap: wrap;
+  }
 }

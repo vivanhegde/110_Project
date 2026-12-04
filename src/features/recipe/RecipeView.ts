@@ -7,6 +7,7 @@ export interface RecipeHandlers {
   onCheck: () => void;
   onNext: () => void;
   onMenu?: () => void;
+  backLabel?: string;
 }
 
 export class RecipeView {
@@ -135,7 +136,13 @@ export class RecipeView {
   //Only shown when the game was opened from the main menu
   private addMenuButton(): void {
     if (this.handlers.onMenu) {
-      this.card.appendChild(this.makeButton("recipe-menu", "Back to Menu", this.handlers.onMenu));
+      this.card.appendChild(
+        this.makeButton(
+          "recipe-menu",
+          this.handlers.backLabel ?? "Back to Menu",
+          this.handlers.onMenu
+        )
+      );
     }
   }
 

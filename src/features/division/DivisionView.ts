@@ -22,7 +22,7 @@ export class DivisionView {
         <header class="division-header">
           <a class="division-logo" href="./">🍕 Fraction Food Truck</a>
           <strong class="division-progress"></strong>
-          <a href="./">Back to Map</a>
+          <a href="./?mode=map">Back to Map</a>
         </header>
         <main>
           <section class="division-heading">
@@ -174,7 +174,7 @@ export class DivisionView {
       <main class="division-page"><section class="division-card">
         <h1 tabindex="-1">All portions served!</h1>
         <p>Great job, chef! You practiced counting equal portions with fraction division.</p>
-        <div class="division-controls"><a href="./">Back to Map</a></div>
+        <div class="division-controls"><a href="./?mode=map">Back to Map</a></div>
       </section></main>`;
     this.root.querySelector(".division-controls")!.appendChild(
       this.button("division-restart", "Play Again", onRestart));

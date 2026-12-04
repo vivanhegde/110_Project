@@ -35,7 +35,9 @@ if (practice === "unlike") {
   startSubtractionGame(app);
 
 } else if (mode === "recipe") {
-  startRecipeGame(app);
+  startRecipeGame(app, () => {
+    window.location.href = "?mode=map";
+  }, "Back to Map");
 
 } else if (mode === "division") {
   startDivisionGame(app);
@@ -70,8 +72,9 @@ if (practice === "unlike") {
   startProgressScreen(app, () => startMenuScreen(app));
 
 } else if (mode === "map") {
-  // Skip the menu and go straight to the food truck map
-  startMapScreen(app);
+  startMapScreen(app, () => {
+    window.location.href = "./";
+  });
 
 } else if (mode === "game") {
   // Skip the map and go straight to level 1

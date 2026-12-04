@@ -192,7 +192,108 @@
   font-weight: 700;
 }
 
-/* On narrow screens (phones), stack the places and run the road down the middle */
+/* Learning topics under each campaign location */
+
+.map-location-topic {
+  font-size: 13px;
+  color: #8a7564;
+  font-weight: 500;
+}
+
+/* Practice activities section */
+
+.map-practice-section {
+  margin-top: 32px;
+  padding: 24px;
+  background: #fffdf8;
+  border: 2px solid #edddc8;
+  border-radius: 18px;
+}
+
+.map-practice-title {
+  margin: 0 0 8px;
+  color: #403026;
+  font-size: 26px;
+}
+
+.map-practice-description {
+  margin: 0 0 24px;
+  color: #6b5a4c;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.map-practice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.map-practice-card,
+.map-practice-card:visited {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 16px;
+  background: #fff7e9;
+  border: 2px solid #edddc8;
+  border-radius: 16px;
+  color: #403026;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.map-practice-card:hover {
+  transform: translateY(-4px);
+  border-color: #dc5136;
+  box-shadow: 0 6px 16px rgba(64, 48, 38, 0.1);
+}
+
+.map-practice-card:focus-visible {
+  outline: 3px solid #dc5136;
+  outline-offset: 4px;
+}
+
+.map-practice-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #ffe6a0;
+  font-size: 34px;
+}
+
+.map-practice-name {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.map-practice-details {
+  font-size: 14px;
+  color: #6b5a4c;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.map-practice-action {
+  display: block;
+  margin-top: 8px;
+  padding: 10px 18px;
+  background: #dc5136;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 12px;
+}
+
+/* Responsive styling for smaller screens */
+
 @media (max-width: 640px) {
   .map-header {
     padding: 14px 16px;
@@ -210,5 +311,13 @@
     right: auto;
     border-top: 0;
     border-left: 6px dashed #e2cdb3;
+  }
+
+  .map-practice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-practice-section {
+    padding: 16px;
   }
 }
